@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohur Tree / मोहुर - Complete Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+  :root {
+      --accent-color: #ff9800;
+      --background-color: #fff8f0;
+      --text-color: #333;
+      --heading-color: #ef6c00;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .slider {
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #ffcc80;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .slides {
+      width: 400%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      width: 25%;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    input[type="radio"] { display: none; }
+
+    .navigation-manual {
+      position: absolute;
+      width: 100%;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .manual-btn {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .manual-btn:hover { background: #fff; }
+
+    #radio1:checked ~ .slides { transform: translateX(0); }
+    #radio2:checked ~ .slides { transform: translateX(-25%); }
+    #radio3:checked ~ .slides { transform: translateX(-50%); }
+    #radio4:checked ~ .slides { transform: translateX(-75%); }
+
+    #radio1:checked ~ .navigation-manual .manual-btn:nth-child(1),
+    #radio2:checked ~ .navigation-manual .manual-btn:nth-child(2),
+    #radio3:checked ~ .navigation-manual .manual-btn:nth-child(3),
+    #radio4:checked ~ .navigation-manual .manual-btn:nth-child(4) {
+      background: #fff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    header {
+      background: linear-gradient(to right, #ffb74d, #fff3e0, #fb8c00);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(255, 152, 0, 0.3);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: transform 0.5s ease, opacity 0.6s ease;
+    }
+
+    section.slide-in-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+
+    p { font-size: 1rem; margin-bottom: 1rem; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      .slider { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Mohur Tree | मोहुर</h1>
+  <div class="slider">
+    <input type="radio" name="radio-btn" id="radio1" checked>
+    <input type="radio" name="radio-btn" id="radio2">
+    <input type="radio" name="radio-btn" id="radio3">
+    <input type="radio" name="radio-btn" id="radio4">
+    <div class="slides">
+      <div class="slide"><img src="https://th.bing.com/th/id/OIP.FvunNrq4d_6AE_sZIQ5ffwHaEU?w=327&h=190&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Mohur Tree"></div>
+      <div class="slide"><img src="https://1.bp.blogspot.com/-nWEmCGe9kfE/YJUYOhHvzPI/AAAAAAAAAj0/eVWDh4LSgr41yPLDkZwRysH7m3xdK05hQCLcBGAsYHQ/s1021/gulmohar-tree-min.jpg" alt="Mohur Flowers"></div>
+      <div class="slide"><img src="https://1.bp.blogspot.com/-ZTtAVN_cJf4/VubaDk8Zc8I/AAAAAAAAQWo/Ht-6jneWhGYXBvOxPVp-RaVFapGGY-vDQ/s1600/Gulmohar.jpg" alt="Mohur Bark"></div>
+      <div class="slide"><img src="https://kj1bcdn.b-cdn.net/media/40496/flower-5142366__480.jpg" alt="Mohur Seeds"></div>
+    </div>
+    <div class="navigation-manual">
+      <label for="radio1" class="manual-btn"></label>
+      <label for="radio2" class="manual-btn"></label>
+      <label for="radio3" class="manual-btn"></label>
+      <label for="radio4" class="manual-btn"></label>
+    </div>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>About Mohur / मोहुर बद्दल</h2>
+    <dl>
+      <dt>Scientific Name:</dt><dd><em>Delonix regia</em></dd>
+      <dt>Family:</dt><dd>Fabaceae</dd>
+      <dt>Height:</dt><dd>Up to 10–12 meters</dd>
+      <dt>Native Region:</dt><dd>Madagascar, widely cultivated in tropical regions</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Introduction / परिचय</h2>
+    <p>Mohur (<em>Delonix regia</em>) is a tropical tree known for its vibrant red-orange flowers and wide-spreading canopy.</p>
+    <hr>
+    <p>मोहुर (<em>Delonix regia</em>) हा उष्णकटिबंधीय वृक्ष आहे, जो त्याच्या चमकदार लाल-नारिंगी फुलांसाठी आणि रुंद फांदीसाठी ओळखला जातो.</p>
+  </section>
+
+  <section>
+    <h2>Botanical Characteristics / वनस्पतीशास्त्रीय वैशिष्ट्ये</h2>
+    <ul>
+      <li>Family: Fabaceae</li>
+      <li>Type: Deciduous tree</li>
+      <li>Leaves: Bipinnate, feathery</li>
+      <li>Flowers: Bright red-orange, large clusters</li>
+      <li>Fruits: Long flat pods with seeds</li>
+      <li>Bark: Smooth to rough, grayish-brown</li>
+    </ul>
+    <hr>
+    <ul>
+      <li>कुटुंब: फेबेसी</li>
+      <li>प्रकार: पर्णझडी वृक्ष</li>
+      <li>पाने: द्विपर्णयुक्त, पिससारखी</li>
+      <li>फुले: चमकदार लाल-नारिंगी, मोठ्या गाठी</li>
+      <li>फळे: लांब सपाट शिंपले व बिया</li>
+      <li>साल: गुळगुळीत ते खडबडीत, राखट तपकिरी</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Growth and Lifespan / वाढ आणि आयुष्य</h2>
+    <p>Mohur grows best in tropical climates, prefers well-drained soil, and can live for 40–50 years.</p>
+    <hr>
+    <p>मोहुर उष्णकटिबंधीय हवामानात चांगला वाढतो, निचरलेली माती पसंत करतो आणि 40–50 वर्षे जगू शकतो.</p>
+  </section>
+
+  <section>
+    <h2>Leaves / पाने</h2>
+    <ul>
+      <li>Bipinnate, feather-like leaflets</li>
+      <li>Light green, delicate texture</li>
+      <li>Alternate arrangement on branches</li>
+    </ul>
+    <hr>
+    <ul>
+      <li>द्विपर्णयुक्त, पिससारखी पर्णफळे</li>
+      <li>हलकी हिरवी, नाजूक पोत</li>
+      <li>फांद्यांवर वैकल्पिक मांडणी</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Flowers / फुले</h2>
+    <ul>
+      <li>Bright red-orange clusters</li>
+      <li>Bloom in late spring to summer</li>
+      <li>Attract birds and bees</li>
+    </ul>
+    <hr>
+    <ul>
+      <li>चमकदार लाल-नारिंगी गाठी</li>
+      <li>उशिरा वसंत ते उन्हाळा फुलतात</li>
+      <li>पक्षी आणि मधमाश्या आकर्षित करतात</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Uses and Importance / उपयोग आणि महत्त्व</h2>
+    <p>Mohur is used as an ornamental tree, provides shade, and its flowers are culturally significant in festivals in tropical regions.</p>
+    <hr>
+    <p>मोहुर सजावटीसाठी वापरला जातो, सावली देतो आणि त्याची फुले उष्णकटिबंधीय भागातील सणांमध्ये सांस्कृतिकदृष्ट्या महत्त्वाची आहेत.</p>
+  </section>
+
+  <section>
+    <h2>Photo Gallery / छायाचित्रे</h2>
+    <div class="gallery">
+      <img src="https://trinjal.com/wp-content/uploads/2020/07/gulmohar.jpg" alt="Mohur Tree" loading="lazy"/>
+      <img src="https://trinjal.com/wp-content/uploads/2020/07/11169549_380095522173638_880344175818649326_o.jpg" alt="Mohur Flowers" loading="lazy"/>
+      <img src="https://tse3.mm.bing.net/th/id/OIP.ztbRF4gHRI_TlnJFgR9RRwHaHe?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mohur Bark" loading="lazy"/>
+    </div>
+  </section>
+</main>
+<script>
+  const sections = document.querySelectorAll('section');
+  function checkSlide() {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach(section => {
+      const sectionTop = section.getBoundingClientRect().top;
+      if (sectionTop < triggerBottom) {
+        section.classList.add('slide-in-left');
+      }
+    });
+  }
+  window.addEventListener('scroll', checkSlide);
+  window.addEventListener('load', checkSlide);
+
+  let currentSlide = 1;
+  const totalSlides = 4;
+  const slideInterval = 3000;
+  function autoSlide() {
+    setInterval(() => {
+      currentSlide = (currentSlide % totalSlides) + 1;
+      document.getElementById(`radio${currentSlide}`).checked = true;
+    }, slideInterval);
+  }
+  window.addEventListener('load', autoSlide);
+</script>
+</body>
+</html>
